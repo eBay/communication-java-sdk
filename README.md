@@ -202,7 +202,6 @@ try {
 - `commerce_message_v1_oas3.yaml` — Message V1
 - `commerce_notification_v1_oas3.yaml` — Notification V1
 - `sell_negotiation_v1_oas3.yaml` — Negotiation V1
-- `eBay_Graph.graphqls` — eBay Graph schema
 
 ## Dependencies
 
