@@ -1,0 +1,3 @@
+node_modules/
+adapters/dotnet/bin/
+adapters/dotnet/obj/
