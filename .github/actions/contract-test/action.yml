@@ -1,0 +1,98 @@
+name: SDK contract test
+description: Generate mock responses from API definitions and compare SDK requests and decoded responses
+inputs:
+  specs:
+    description: Space-separated paths to OpenAPI JSON specs in the caller workspace
+    required: false
+  spec-directory:
+    description: Directory in the caller workspace to scan recursively for OpenAPI JSON files
+    required: false
+  graphql-operations:
+    description: Directory in the caller workspace to scan recursively for SDK GraphQL operations
+    required: false
+    default: ''
+  graphql-schema:
+    description: Base GraphQL schema under specs in the caller workspace (missing file skips GraphQL)
+    required: false
+    default: ''
+  adapter-command:
+    description: Command that reads CONTRACT_CASES and writes CONTRACT_RESULTS
+    required: true
+  include-errors:
+    description: Also exercise one declared 4xx response per operation
+    required: false
+    default: 'false'
+  skip-bodyless-content-language:
+    description: Skip optional Content-Language on bodyless GET requests when the HTTP transport cannot send it
+    required: false
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
+    - name: Run SDK contract suite
+      shell: bash
+      env:
+        CONTRACT_SPECS: ${{ inputs.specs }}
+        CONTRACT_SPEC_DIRECTORY: ${{ inputs.spec-directory }}
+        CONTRACT_GRAPHQL_OPERATIONS: ${{ inputs.graphql-operations }}
+        CONTRACT_GRAPHQL_SCHEMA: ${{ inputs.graphql-schema }}
+        CONTRACT_ADAPTER: ${{ inputs.adapter-command }}
+        CONTRACT_INCLUDE_ERRORS: ${{ inputs.include-errors }}
+        CONTRACT_SKIP_BODYLESS_CONTENT_LANGUAGE: ${{ inputs.skip-bodyless-content-language }}
+        CONTRACT_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        runner_dir="$CONTRACT_ACTION_PATH/../../../tools/contract-test"
+        if [[ -z "$CONTRACT_ADAPTER" ]]; then
+          echo 'adapter-command is required' >&2
+          exit 1
+        fi
+        npm ci --prefix "$runner_dir" --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund
+        node --test --test-reporter="$runner_dir/lib/failure_reporter.cjs" "$runner_dir/lib/test_runner.cjs"
+        spec_args=()
+        if [[ -n "$CONTRACT_SPEC_DIRECTORY" ]]; then
+          if [[ -n "$CONTRACT_SPECS" ]]; then
+            echo 'Provide either spec-directory or specs, not both' >&2
+            exit 1
+          fi
+          if [[ ! -d "$CONTRACT_SPEC_DIRECTORY" ]]; then
+            echo "Spec directory not found: $CONTRACT_SPEC_DIRECTORY" >&2
+            exit 1
+          fi
+          while IFS= read -r -d '' spec; do
+            spec_args+=(--spec "$spec")
+          done < <(find "$CONTRACT_SPEC_DIRECTORY" -type f -name '*.json' -print0 | sort -z)
+        else
+          for spec in $CONTRACT_SPECS; do
+            spec_args+=(--spec "$spec")
+          done
+        fi
+        if [[ -n "$CONTRACT_GRAPHQL_OPERATIONS" || -n "$CONTRACT_GRAPHQL_SCHEMA" ]]; then
+          if [[ -z "$CONTRACT_GRAPHQL_OPERATIONS" || -z "$CONTRACT_GRAPHQL_SCHEMA" ]]; then
+            echo 'Provide both graphql-operations and graphql-schema' >&2
+            exit 1
+          fi
+          if [[ -f "$CONTRACT_GRAPHQL_SCHEMA" ]]; then
+            spec_args+=(--graphql-operations "$CONTRACT_GRAPHQL_OPERATIONS" --graphql-schema "$CONTRACT_GRAPHQL_SCHEMA")
+          elif [[ -e "$CONTRACT_GRAPHQL_SCHEMA" ]]; then
+            echo "GraphQL schema is not a file: $CONTRACT_GRAPHQL_SCHEMA" >&2
+            exit 1
+          else
+            echo "SKIP GraphQL: schema not found at $CONTRACT_GRAPHQL_SCHEMA"
+          fi
+        fi
+        if [[ ${#spec_args[@]} -eq 0 ]]; then
+          echo 'No contract definitions found; provide specs, spec-directory, or GraphQL paths' >&2
+          exit 1
+        fi
+        if [[ "$CONTRACT_INCLUDE_ERRORS" == 'true' ]]; then
+          spec_args=(--errors "${spec_args[@]}")
+        fi
+        if [[ "$CONTRACT_SKIP_BODYLESS_CONTENT_LANGUAGE" == 'true' ]]; then
+          spec_args=(--skip-bodyless-content-language "${spec_args[@]}")
+        fi
+        node "$runner_dir/lib/runner.cjs" \
+          "${spec_args[@]}" -- bash -lc "$CONTRACT_ADAPTER"

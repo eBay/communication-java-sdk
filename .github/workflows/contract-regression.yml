@@ -1,0 +1,22 @@
+name: SDK contract regression
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      include-errors:
+        description: Include declared 4xx responses (currently reports known SDK mismatches)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    uses: ./.github/workflows/java-contract.yml
+    with:
+      include-errors: ${{ inputs.include-errors || false }}
