@@ -1,10 +1,10 @@
 # This is a Gradle generated file for dependency locking.
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
-com.fasterxml.jackson.core:jackson-annotations:2.22=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
-com.fasterxml.jackson.core:jackson-core:2.22.4=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
-com.fasterxml.jackson.core:jackson-databind:2.22.4=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
-com.fasterxml.jackson:jackson-bom:2.22.4=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.fasterxml.jackson.core:jackson-annotations:2.23=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.fasterxml.jackson.core:jackson-core:2.23.1=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.fasterxml.jackson.core:jackson-databind:2.23.1=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.fasterxml.jackson:jackson-bom:2.23.1=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 com.github.ben-manes.caffeine:caffeine:3.0.5=annotationProcessor,testAnnotationProcessor
 com.github.kevinstern:software-and-algorithms:1.0=annotationProcessor,testAnnotationProcessor
 com.google.auto.service:auto-service-annotations:1.0.1=annotationProcessor,testAnnotationProcessor
@@ -13,13 +13,13 @@ com.google.auto:auto-common:1.2.2=annotationProcessor,testAnnotationProcessor
 com.google.code.gson:gson:2.14.0=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 com.google.errorprone:error_prone_annotation:2.42.0=annotationProcessor,testAnnotationProcessor
 com.google.errorprone:error_prone_annotations:2.48.0=compileClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
-com.google.errorprone:error_prone_annotations:2.50.0=annotationProcessor,testAnnotationProcessor
+com.google.errorprone:error_prone_annotations:2.52.0=annotationProcessor,testAnnotationProcessor
 com.google.errorprone:error_prone_check_api:2.42.0=annotationProcessor,testAnnotationProcessor
 com.google.errorprone:error_prone_core:2.42.0=annotationProcessor,testAnnotationProcessor
 com.google.errorprone:javac:9+181-r4173-1=errorproneJavac
 com.google.googlejavaformat:google-java-format:1.27.0=annotationProcessor,testAnnotationProcessor
 com.google.guava:failureaccess:1.0.3=annotationProcessor,testAnnotationProcessor
-com.google.guava:guava:33.7.2-jre=annotationProcessor,testAnnotationProcessor
+com.google.guava:guava:33.8.0-jre=annotationProcessor,testAnnotationProcessor
 com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava=annotationProcessor,testAnnotationProcessor
 com.google.j2objc:j2objc-annotations:3.1=annotationProcessor,testAnnotationProcessor
 com.google.protobuf:protobuf-java:3.25.5=annotationProcessor,testAnnotationProcessor
@@ -37,9 +37,9 @@ com.uber.nullaway:nullaway:0.12.10=annotationProcessor,testAnnotationProcessor
 io.github.eisop:dataflow-errorprone:3.41.0-eisop1=annotationProcessor,testAnnotationProcessor
 io.github.java-diff-utils:java-diff-utils:4.12=annotationProcessor,testAnnotationProcessor
 io.github.std-uritemplate:std-uritemplate:2.0.0=runtimeClasspath,testRuntimeClasspath
-io.opentelemetry:opentelemetry-api:1.63.0=runtimeClasspath,testRuntimeClasspath
-io.opentelemetry:opentelemetry-common:1.63.0=runtimeClasspath,testRuntimeClasspath
-io.opentelemetry:opentelemetry-context:1.63.0=runtimeClasspath,testRuntimeClasspath
+io.opentelemetry:opentelemetry-api:1.67.0=runtimeClasspath,testRuntimeClasspath
+io.opentelemetry:opentelemetry-common:1.67.0=runtimeClasspath,testRuntimeClasspath
+io.opentelemetry:opentelemetry-context:1.67.0=runtimeClasspath,testRuntimeClasspath
 jakarta.annotation:jakarta.annotation-api:2.1.1=compileClasspath,runtimeClasspath,testRuntimeClasspath
 javax.inject:javax.inject:1=annotationProcessor,testAnnotationProcessor
 org.checkerframework:checker-qual:3.49.2=annotationProcessor,testAnnotationProcessor
