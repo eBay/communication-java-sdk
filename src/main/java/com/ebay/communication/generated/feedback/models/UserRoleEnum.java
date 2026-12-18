@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * This enumerated value indicates the user&apos;s role in the feedback  (&lt;code&gt;BUYER&lt;/code&gt; or &lt;code&gt;SELLER&lt;/code&gt;).
+ * This enumerated value indicates the user&apos;s role in the transaction (&lt;code&gt;BUYER&lt;/code&gt; or &lt;code&gt;SELLER&lt;/code&gt;).
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum UserRoleEnum implements ValuedEnum {

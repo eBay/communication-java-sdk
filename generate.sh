@@ -43,4 +43,19 @@ kiota generate -l java -d specs/openapi/notification.json \
 
 echo "Adding license headers to generated files..."
 ./add-license-headers.sh ./src
+
+# Distribution adds or removes the Apollo and Kotlin build configuration when a family gains or
+# loses GraphQL. Gradle keeps lock entries of configurations it no longer resolves, so the lock
+# file is rebuilt from scratch, but only when build.gradle.kts differs from the last commit.
+# A failed rebuild restores the previous lock file, so the SDK stays locked and a retry rebuilds it.
+if [ -f gradle.lockfile ] && ! git diff --quiet HEAD -- build.gradle.kts 2>/dev/null; then
+  echo "Rebuilding gradle.lockfile..."
+  LOCKFILE_BACKUP="$(mktemp "${TMPDIR:-/tmp}/gradle.lockfile.XXXXXX")"
+  cp gradle.lockfile "$LOCKFILE_BACKUP"
+  trap 'mv -f "$LOCKFILE_BACKUP" gradle.lockfile; echo "Restored gradle.lockfile after a failed rebuild" >&2' EXIT
+  rm gradle.lockfile
+  ./gradlew --no-daemon -q dependencies --write-locks > /dev/null
+  trap - EXIT
+  rm -f "$LOCKFILE_BACKUP"
+fi
 echo "Code generation complete!"
