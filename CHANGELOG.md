@@ -1,5 +1,19 @@
 # ChangeLog
 
+## 0.3.1 (12/18/2026)
+
+### Changed
+
+- Updated the `feedback` OpenAPI document to the latest definitions.
+- Updated the `message` OpenAPI document to the latest definitions.
+- Updated the `notification` OpenAPI document to the latest definitions.
+
+### Dependencies
+
+- Bumped `com.fasterxml.jackson.core:jackson-databind` from 2.22.4 to 2.23.1 to fix CVE-2026-142546 (SNYK-JAVA-COMFASTERXMLJACKSONCORE-24426171), an inefficient algorithmic complexity vulnerability in `AsPropertyTypeDeserializer` that lets deeply nested polymorphic JSON exhaust CPU and heap, and two deserialization of untrusted data vulnerabilities (CWE-502). This also bumps transitive `com.fasterxml.jackson.core:jackson-core` from 2.22.4 to 2.23.1 to fix an inefficient algorithmic complexity vulnerability.
+- Bumped transitive `io.opentelemetry:opentelemetry-api` from 1.63.0 to 1.67.0 (via Kiota) to fix a regular expression denial of service (ReDoS) vulnerability.
+- Bumped transitive `com.google.guava:guava` from 33.7.2-jre to 33.8.0-jre for Error Prone and NullAway to fix an inefficient algorithmic complexity vulnerability.
+
 ## 0.3.0 (11/26/2026)
 
 ### Breaking changes

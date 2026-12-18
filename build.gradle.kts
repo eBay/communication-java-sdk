@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "com.ebay"
-version = "0.3.0"
+version = "0.3.1"
 
 java {
     toolchain { languageVersion.set(JavaLanguageVersion.of(17)) }
@@ -23,15 +23,18 @@ dependencies {
 
     compileOnly("jakarta.annotation:jakarta.annotation-api:2.1.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.22.4")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
     implementation("org.slf4j:slf4j-api:2.0.17")
 
     errorprone("com.google.errorprone:error_prone_core:2.42.0")
     errorprone("com.uber.nullaway:nullaway:0.12.10")
 
     constraints {
-        errorprone("com.google.guava:guava:33.7.2-jre") {
+        errorprone("com.google.guava:guava:33.8.0-jre") {
             because("Upgrade transitive Guava to address the reported vulnerability")
+        }
+        implementation("io.opentelemetry:opentelemetry-api:1.67.0") {
+            because("Upgrade transitive OpenTelemetry API from Kiota to fix a ReDoS vulnerability")
         }
     }
 
@@ -62,7 +65,7 @@ publishing {
             from(components["java"])
             groupId = "com.ebay"
             artifactId = "communication-java-sdk"
-            version = "0.3.0"
+            version = "0.3.1"
         }
     }
 }
