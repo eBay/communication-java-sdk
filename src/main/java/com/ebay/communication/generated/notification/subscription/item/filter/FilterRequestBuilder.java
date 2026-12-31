@@ -36,7 +36,7 @@ import java.util.Objects;
 public class FilterRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the com.ebay.communication.generated.notification.subscription.item.filter.item collection
-     * @param filter_id The unique identifier of the subscription filter.  Filter ID values, if configured for a subscription, will be shown in the &lt;b&gt;subscriptions.filterId&lt;/b&gt; field in &lt;b&gt;getSubscription&lt;/b&gt; and &lt;b&gt;getSubscription&lt;/b&gt; responses. The filter ID value is also returned in the Location response header when a filter is created with &lt;b&gt;createSubscriptionFilter&lt;/b&gt;.
+     * @param filter_id The unique identifier of the subscription filter.  Filter ID values, if configured for a subscription, will be shown in the &lt;b&gt;subscriptions.filterId&lt;/b&gt; field in &lt;b&gt;getSubscription&lt;/b&gt; and &lt;b&gt;getSubscriptions&lt;/b&gt; responses. The filter ID value is also returned in the Location response header when a filter is created with &lt;b&gt;createSubscriptionFilter&lt;/b&gt;.
      * @return a {@link WithFilterItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

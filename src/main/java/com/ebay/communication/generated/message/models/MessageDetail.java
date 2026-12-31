@@ -31,7 +31,7 @@ public class MessageDetail implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The date,  in ISO 8601 format, the message was received.
+     * The date, in ISO 8601 format, on which the message was received.
      */
     private String createdDate;
     /**
@@ -87,7 +87,7 @@ public class MessageDetail implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the createdDate property value. The date,  in ISO 8601 format, the message was received.
+     * Gets the createdDate property value. The date, in ISO 8601 format, on which the message was received.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -191,7 +191,7 @@ public class MessageDetail implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the createdDate property value. The date,  in ISO 8601 format, the message was received.
+     * Sets the createdDate property value. The date, in ISO 8601 format, on which the message was received.
      * @param value Value to set for the createdDate property.
      */
     public void setCreatedDate(@jakarta.annotation.Nullable final String value) {

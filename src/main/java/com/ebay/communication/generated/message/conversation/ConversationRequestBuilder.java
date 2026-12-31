@@ -36,7 +36,7 @@ import java.util.Objects;
 public class ConversationRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the com.ebay.communication.generated.message.conversation.item collection
-     * @param conversation_id This path parameters specify the unique identifier of the conversation that is to be retrieved.&lt;br&gt;&lt;br&gt;Use the &lt;a href=&quot;/develop/api/sell/message_api#sell-message_api-conversation-getconversations&quot;&gt;getConversations&lt;/a&gt; method to retrieve conversation ID values.
+     * @param conversation_id This path parameter specifies the unique identifier of the conversation that is to be retrieved.&lt;br&gt;&lt;br&gt;Use the &lt;a href=&quot;/develop/api/sell/message_api#sell-message_api-conversation-getconversations&quot;&gt;getConversations&lt;/a&gt; method to retrieve conversation ID values.
      * @return a {@link WithConversationItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

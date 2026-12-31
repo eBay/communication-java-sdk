@@ -51,7 +51,7 @@ public class OrderLineItemSummary implements AdditionalDataHolder, Parsable {
      */
     private String orderLineItemId;
     /**
-     * This container indicates if the time since the item was bought on eBay is less than, more than, or equal to 90 days
+     * This container indicates if the time since the item was bought on eBay is less than, more than, or equal to 90 days.
      */
     private TransactionPeriod transactionPeriod;
     /**
@@ -134,7 +134,7 @@ public class OrderLineItemSummary implements AdditionalDataHolder, Parsable {
         return this.orderLineItemId;
     }
     /**
-     * Gets the transactionPeriod property value. This container indicates if the time since the item was bought on eBay is less than, more than, or equal to 90 days
+     * Gets the transactionPeriod property value. This container indicates if the time since the item was bought on eBay is less than, more than, or equal to 90 days.
      * @return a {@link TransactionPeriod}
      */
     @jakarta.annotation.Nullable
@@ -198,7 +198,7 @@ public class OrderLineItemSummary implements AdditionalDataHolder, Parsable {
         this.orderLineItemId = value;
     }
     /**
-     * Sets the transactionPeriod property value. This container indicates if the time since the item was bought on eBay is less than, more than, or equal to 90 days
+     * Sets the transactionPeriod property value. This container indicates if the time since the item was bought on eBay is less than, more than, or equal to 90 days.
      * @param value Value to set for the transactionPeriod property.
      */
     public void setTransactionPeriod(@jakarta.annotation.Nullable final TransactionPeriod value) {

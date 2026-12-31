@@ -31,7 +31,7 @@ public class FeedbackDetail implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * If the returned value is &lt;code&gt;true&lt;/code&gt;, feedback was generated and added automatically by eBay. If a seller has a feedback score 10 or less, eBay automatically leaves feedback. The buyer can choose to override the eBay feedback and leave feedback of their own. &lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;Detailed Seller Ratings (DSRs) are not provided by eBay, only a predefined comment and a positive rating.&lt;/span&gt;&lt;/p&gt;
+     * If the returned value is &lt;code&gt;true&lt;/code&gt;, feedback was generated and added automatically by eBay. If a seller has a feedback score of 10 or less, eBay automatically leaves feedback. The buyer can choose to override the eBay feedback and leave feedback of their own. &lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;Detailed Seller Ratings (DSRs) are not provided by eBay, only a predefined comment and a positive rating.&lt;/span&gt;&lt;/p&gt;
      */
     private Boolean automatedFeedback;
     /**
@@ -59,7 +59,7 @@ public class FeedbackDetail implements AdditionalDataHolder, Parsable {
      */
     private String feedbackId;
     /**
-     * This array contains a list of ratings attached to feedback.&lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;This array only applies to buyers feedback for sellers (sellers can only give positive feedback to buyers).&lt;/span&gt;&lt;/p&gt;
+     * This array contains a list of ratings attached to feedback.&lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;This array only applies to buyers&apos; feedback for sellers (sellers can only give positive feedback to buyers).&lt;/span&gt;&lt;/p&gt;
      */
     private java.util.List<FeedbackRating> feedbackRatings;
     /**
@@ -127,7 +127,7 @@ public class FeedbackDetail implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the automatedFeedback property value. If the returned value is &lt;code&gt;true&lt;/code&gt;, feedback was generated and added automatically by eBay. If a seller has a feedback score 10 or less, eBay automatically leaves feedback. The buyer can choose to override the eBay feedback and leave feedback of their own. &lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;Detailed Seller Ratings (DSRs) are not provided by eBay, only a predefined comment and a positive rating.&lt;/span&gt;&lt;/p&gt;
+     * Gets the automatedFeedback property value. If the returned value is &lt;code&gt;true&lt;/code&gt;, feedback was generated and added automatically by eBay. If a seller has a feedback score of 10 or less, eBay automatically leaves feedback. The buyer can choose to override the eBay feedback and leave feedback of their own. &lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;Detailed Seller Ratings (DSRs) are not provided by eBay, only a predefined comment and a positive rating.&lt;/span&gt;&lt;/p&gt;
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -183,7 +183,7 @@ public class FeedbackDetail implements AdditionalDataHolder, Parsable {
         return this.feedbackId;
     }
     /**
-     * Gets the feedbackRatings property value. This array contains a list of ratings attached to feedback.&lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;This array only applies to buyers feedback for sellers (sellers can only give positive feedback to buyers).&lt;/span&gt;&lt;/p&gt;
+     * Gets the feedbackRatings property value. This array contains a list of ratings attached to feedback.&lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;This array only applies to buyers&apos; feedback for sellers (sellers can only give positive feedback to buyers).&lt;/span&gt;&lt;/p&gt;
      * @return a {@link java.util.List<FeedbackRating>}
      */
     @jakarta.annotation.Nullable
@@ -331,7 +331,7 @@ public class FeedbackDetail implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the automatedFeedback property value. If the returned value is &lt;code&gt;true&lt;/code&gt;, feedback was generated and added automatically by eBay. If a seller has a feedback score 10 or less, eBay automatically leaves feedback. The buyer can choose to override the eBay feedback and leave feedback of their own. &lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;Detailed Seller Ratings (DSRs) are not provided by eBay, only a predefined comment and a positive rating.&lt;/span&gt;&lt;/p&gt;
+     * Sets the automatedFeedback property value. If the returned value is &lt;code&gt;true&lt;/code&gt;, feedback was generated and added automatically by eBay. If a seller has a feedback score of 10 or less, eBay automatically leaves feedback. The buyer can choose to override the eBay feedback and leave feedback of their own. &lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;Detailed Seller Ratings (DSRs) are not provided by eBay, only a predefined comment and a positive rating.&lt;/span&gt;&lt;/p&gt;
      * @param value Value to set for the automatedFeedback property.
      */
     public void setAutomatedFeedback(@jakarta.annotation.Nullable final Boolean value) {
@@ -380,7 +380,7 @@ public class FeedbackDetail implements AdditionalDataHolder, Parsable {
         this.feedbackId = value;
     }
     /**
-     * Sets the feedbackRatings property value. This array contains a list of ratings attached to feedback.&lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;This array only applies to buyers feedback for sellers (sellers can only give positive feedback to buyers).&lt;/span&gt;&lt;/p&gt;
+     * Sets the feedbackRatings property value. This array contains a list of ratings attached to feedback.&lt;br&gt;&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;span style=&quot;color:#004680&quot;&gt;&lt;strong&gt;Note: &lt;/strong&gt;This array only applies to buyers&apos; feedback for sellers (sellers can only give positive feedback to buyers).&lt;/span&gt;&lt;/p&gt;
      * @param value Value to set for the feedbackRatings property.
      */
     public void setFeedbackRatings(@jakarta.annotation.Nullable final java.util.List<FeedbackRating> value) {

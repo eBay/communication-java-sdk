@@ -44,7 +44,7 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
      */
     private Integer errorId;
     /**
-     * An array of request elements most closely associated to the error.
+     * An array of request elements most closely associated with the error.
      */
     private java.util.List<String> inputRefIds;
     /**
@@ -56,11 +56,11 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
      */
     private String message;
     /**
-     * An array of request elements most closely associated to the error.
+     * An array of request elements most closely associated with the error.
      */
     private java.util.List<String> outputRefIds;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     private java.util.List<ErrorParameter> parameters;
     /**
@@ -134,7 +134,7 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
         return deserializerMap;
     }
     /**
-     * Gets the inputRefIds property value. An array of request elements most closely associated to the error.
+     * Gets the inputRefIds property value. An array of request elements most closely associated with the error.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -167,7 +167,7 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
         return this.message;
     }
     /**
-     * Gets the outputRefIds property value. An array of request elements most closely associated to the error.
+     * Gets the outputRefIds property value. An array of request elements most closely associated with the error.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -175,7 +175,7 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
         return this.outputRefIds;
     }
     /**
-     * Gets the parameters property value. An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * Gets the parameters property value. An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      * @return a {@link java.util.List<ErrorParameter>}
      */
     @jakarta.annotation.Nullable
@@ -236,7 +236,7 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
         this.errorId = value;
     }
     /**
-     * Sets the inputRefIds property value. An array of request elements most closely associated to the error.
+     * Sets the inputRefIds property value. An array of request elements most closely associated with the error.
      * @param value Value to set for the inputRefIds property.
      */
     public void setInputRefIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
@@ -257,14 +257,14 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
         this.message = value;
     }
     /**
-     * Sets the outputRefIds property value. An array of request elements most closely associated to the error.
+     * Sets the outputRefIds property value. An array of request elements most closely associated with the error.
      * @param value Value to set for the outputRefIds property.
      */
     public void setOutputRefIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.outputRefIds = value;
     }
     /**
-     * Sets the parameters property value. An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * Sets the parameters property value. An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      * @param value Value to set for the parameters property.
      */
     public void setParameters(@jakarta.annotation.Nullable final java.util.List<ErrorParameter> value) {

@@ -39,7 +39,7 @@ public class Topic implements AdditionalDataHolder, Parsable {
      */
     private String fineTopic;
     /**
-     * This array lists any text snippets, phrases, or examples from the feedback that supports the detected topic.
+     * This array lists any text snippets, phrases, or examples from the feedback that support the detected topic.
      */
     private java.util.List<String> highlightedTexts;
     /**
@@ -100,7 +100,7 @@ public class Topic implements AdditionalDataHolder, Parsable {
         return this.fineTopic;
     }
     /**
-     * Gets the highlightedTexts property value. This array lists any text snippets, phrases, or examples from the feedback that supports the detected topic.
+     * Gets the highlightedTexts property value. This array lists any text snippets, phrases, or examples from the feedback that support the detected topic.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -149,7 +149,7 @@ public class Topic implements AdditionalDataHolder, Parsable {
         this.fineTopic = value;
     }
     /**
-     * Sets the highlightedTexts property value. This array lists any text snippets, phrases, or examples from the feedback that supports the detected topic.
+     * Sets the highlightedTexts property value. This array lists any text snippets, phrases, or examples from the feedback that support the detected topic.
      * @param value Value to set for the highlightedTexts property.
      */
     public void setHighlightedTexts(@jakarta.annotation.Nullable final java.util.List<String> value) {
