@@ -16,6 +16,8 @@ const {
 const failureReporter = require('./failure_reporter.cjs');
 const { makeGraphqlCases } = require('./graphql.cjs');
 
+const TYPENAME = '__typename';
+
 async function* events() {
   yield { type: 'test:pass', data: { name: 'passes' } };
   yield {
@@ -643,6 +645,171 @@ test('GraphQL fixtures include optional variables and fields without recursive i
         limit: 1
       });
     }
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('GraphQL fixtures cover every selected union member', async () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-union-'));
+  try {
+    const schema = path.join(folder, 'schema.graphqls');
+    const operations = path.join(folder, 'operations');
+    fs.mkdirSync(operations);
+    fs.writeFileSync(
+      schema,
+      'type Query { item: ItemResult! } union ItemResult = ItemError | Item ' +
+        'type ItemError { message: String! } type Item { id: ID! }'
+    );
+    fs.writeFileSync(
+      path.join(operations, 'item.graphql'),
+      'query GetItem { item { __typename ... on Item { id } ... on ItemError { message } } }'
+    );
+    const cases = await makeGraphqlCases(operations, schema);
+    assert.deepEqual(
+      cases.map((fixture) => fixture.id),
+      [
+        'graphql:GetItem:1:typed',
+        'graphql:GetItem:1:raw',
+        'graphql:GetItem:2:typed',
+        'graphql:GetItem:2:raw'
+      ]
+    );
+    assert.deepEqual(cases[0].response.data.item, {
+      __typename: 'ItemError',
+      message: 'contract-value'
+    });
+    assert.deepEqual(cases[2].response.data.item, { __typename: 'Item', id: 'contract-id' });
+    assert.deepEqual(cases[2].mockResponse.data.item, cases[2].response.data.item);
+    const adapter =
+      `const fs=require('node:fs'),http=require('node:http');` +
+      `const manifest=JSON.parse(fs.readFileSync(process.env.CONTRACT_CASES));` +
+      `(async()=>{const results=[];for(const fixture of manifest.cases){` +
+      `const headers={Authorization:'Bearer contract-token','Content-Type':'application/json'};` +
+      `if(fixture.invocation==='raw')headers['X-Contract-Case-Id']=fixture.id;` +
+      `const body=JSON.stringify({...fixture.body,operationName:fixture.operationId});` +
+      `const response=await new Promise((resolve,reject)=>{const request=http.request({` +
+      `hostname:'127.0.0.1',port:manifest.port,path:'/graphql',method:'POST',headers},resolve);` +
+      `request.on('error',reject);request.end(body)});` +
+      `let raw='';for await(const chunk of response)raw+=chunk;` +
+      `const data=JSON.parse(raw).data;results.push({response:fixture.invocation==='typed'` +
+      `?data.item:data});}` +
+      `fs.writeFileSync(process.env.CONTRACT_RESULTS,JSON.stringify(results));})().catch(error=>{` +
+      `console.error(error);process.exitCode=1;});`;
+    const originalLog = console.log;
+    console.log = () => {};
+    try {
+      assert.equal(await run([], [process.execPath, '-e', adapter], false, operations, schema), 0);
+    } finally {
+      console.log = originalLog;
+    }
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('GraphQL fixtures enumerate outer unions without expanding nested unions', async () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-nested-union-'));
+  try {
+    const schema = path.join(folder, 'schema.graphqls');
+    const operations = path.join(folder, 'operations');
+    fs.mkdirSync(operations);
+    fs.writeFileSync(
+      schema,
+      'type Query { item: ItemResult! } union ItemResult = ItemError | Item ' +
+        'type ItemError { message: String! } type Item { detail: Detail! } ' +
+        'union Detail = First | Second type First { id: ID! } type Second { name: String! }'
+    );
+    fs.writeFileSync(
+      path.join(operations, 'item.graphql'),
+      'query GetItem { item { __typename ... on ItemError { message } ' +
+        '... on Item { detail { __typename ... on First { id } ... on Second { name } } } } }'
+    );
+    const cases = await makeGraphqlCases(operations, schema);
+    assert.deepEqual(
+      cases.map((fixture) => fixture.id),
+      [
+        'graphql:GetItem:1:typed',
+        'graphql:GetItem:1:raw',
+        'graphql:GetItem:2:typed',
+        'graphql:GetItem:2:raw'
+      ]
+    );
+    assert.deepEqual(cases[0].response.data.item, {
+      __typename: 'ItemError',
+      message: 'contract-value'
+    });
+    assert.ok(['First', 'Second'].includes(cases[2].response.data.item.detail[TYPENAME]));
+    assert.deepEqual(cases[2].mockResponse.data.item, cases[2].response.data.item);
+    assert.deepEqual(await makeGraphqlCases(operations, schema), cases);
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('GraphQL fixtures keep unions inside named fragments nested', async () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-fragment-union-'));
+  try {
+    const schema = path.join(folder, 'schema.graphqls');
+    const operations = path.join(folder, 'operations');
+    fs.mkdirSync(operations);
+    fs.writeFileSync(
+      schema,
+      'type Query { item: ItemResult! } union ItemResult = ItemError | Item ' +
+        'type ItemError { message: String! } type Item { detail: Detail! } ' +
+        'union Detail = First | Second type First { id: ID! } type Second { name: String! }'
+    );
+    fs.writeFileSync(
+      path.join(operations, 'item.graphql'),
+      'query FindItem { item { __typename ... on ItemError { message } ...ItemFields } } ' +
+        'fragment ItemFields on Item { detail { __typename ... on First { id } ' +
+        '... on Second { name } } }'
+    );
+    const cases = await makeGraphqlCases(operations, schema);
+    assert.deepEqual(
+      cases.map((fixture) => fixture.id),
+      [
+        'graphql:FindItem:1:typed',
+        'graphql:FindItem:1:raw',
+        'graphql:FindItem:2:typed',
+        'graphql:FindItem:2:raw'
+      ]
+    );
+    assert.deepEqual(cases[2].response.data.item.detail, {
+      __typename: 'Second',
+      name: 'contract-value'
+    });
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('GraphQL union fixtures choose interface implementations consistently', async () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-interface-union-'));
+  try {
+    const schema = path.join(folder, 'schema.graphqls');
+    const operations = path.join(folder, 'operations');
+    fs.mkdirSync(operations);
+    fs.writeFileSync(
+      schema,
+      'type Query { item: Node! } interface Node { result: Result! } ' +
+        'type First implements Node { result: Result! } type Second implements Node { result: Result! } ' +
+        'union Result = Success | Failure type Success { id: ID! } type Failure { message: String! }'
+    );
+    fs.writeFileSync(
+      path.join(operations, 'item.graphql'),
+      'query GetItem { item { __typename result { __typename ' +
+        '... on Success { id } ... on Failure { message } } } }'
+    );
+    const first = await makeGraphqlCases(operations, schema);
+    const second = await makeGraphqlCases(operations, schema);
+    assert.deepEqual(first, second);
+    assert.deepEqual(
+      first
+        .filter((fixture) => fixture.invocation === 'typed')
+        .map((fixture) => fixture.response.data.item.result[TYPENAME]),
+      ['Success', 'Failure']
+    );
   } finally {
     fs.rmSync(folder, { recursive: true, force: true });
   }
