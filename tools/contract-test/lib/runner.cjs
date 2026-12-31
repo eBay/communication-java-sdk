@@ -566,6 +566,12 @@ async function run(
   const cases = [...restCases, ...graphqlCases];
   if (!cases.length) throw new Error('No contract operations found');
   const byId = new Map(cases.map((testCase) => [testCase.id, testCase]));
+  const typedByOperation = new Map();
+  for (const testCase of graphqlCases.filter((item) => item.invocation === 'typed')) {
+    const pending = typedByOperation.get(testCase.operationId) || [];
+    pending.push(testCase.id);
+    typedByOperation.set(testCase.operationId, pending);
+  }
   const received = new Map();
   const unexpected = [];
   const server = http.createServer((request, response) => {
@@ -594,7 +600,7 @@ async function run(
       const id =
         request.headers['x-contract-case-id'] ||
         (request.url === '/graphql' && body?.operationName
-          ? `graphql:${body.operationName}:typed`
+          ? typedByOperation.get(body.operationName)?.find((candidate) => !received.has(candidate))
           : undefined);
       const testCase = byId.get(id);
       if (!testCase || received.has(id)) {
