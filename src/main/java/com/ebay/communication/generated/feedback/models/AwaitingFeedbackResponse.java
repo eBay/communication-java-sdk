@@ -35,7 +35,7 @@ public class AwaitingFeedbackResponse implements AdditionalDataHolder, Parsable 
      */
     private ItemsAwaitingFeedbackCount itemsAwaitingFeedbackCount;
     /**
-     * This array contains the details for each line item awaiting feedback. An empty array is returned if no line items are awaiting feedback or that match the filter criteria.
+     * This array contains the details for each line item awaiting feedback. An empty array is returned if no line items are awaiting feedback or none match the filter criteria.
      */
     private java.util.List<AwaitingFeedback> lineItems;
     /**
@@ -87,7 +87,7 @@ public class AwaitingFeedbackResponse implements AdditionalDataHolder, Parsable 
         return this.itemsAwaitingFeedbackCount;
     }
     /**
-     * Gets the lineItems property value. This array contains the details for each line item awaiting feedback. An empty array is returned if no line items are awaiting feedback or that match the filter criteria.
+     * Gets the lineItems property value. This array contains the details for each line item awaiting feedback. An empty array is returned if no line items are awaiting feedback or none match the filter criteria.
      * @return a {@link java.util.List<AwaitingFeedback>}
      */
     @jakarta.annotation.Nullable
@@ -128,7 +128,7 @@ public class AwaitingFeedbackResponse implements AdditionalDataHolder, Parsable 
         this.itemsAwaitingFeedbackCount = value;
     }
     /**
-     * Sets the lineItems property value. This array contains the details for each line item awaiting feedback. An empty array is returned if no line items are awaiting feedback or that match the filter criteria.
+     * Sets the lineItems property value. This array contains the details for each line item awaiting feedback. An empty array is returned if no line items are awaiting feedback or none match the filter criteria.
      * @param value Value to set for the lineItems property.
      */
     public void setLineItems(@jakarta.annotation.Nullable final java.util.List<AwaitingFeedback> value) {

@@ -31,7 +31,7 @@ public class FeedbackRatingValueDistribution implements AdditionalDataHolder, Pa
      */
     private Map<String, Object> additionalData;
     /**
-     * An integer representing the number of occurrences for a specific feedback rating &lt;strong&gt;value&lt;/strong&gt;. For example, for the &lt;code&gt;POSITIVE&lt;/code&gt; &lt;strong&gt;value&lt;/strong&gt;, a &lt;code&gt;3&lt;/code&gt; returned as the &lt;strong&gt;count&lt;/strong&gt; represents three positive ratings were returned.
+     * An integer representing the number of occurrences for a specific feedback rating &lt;strong&gt;value&lt;/strong&gt;. For example, for the &lt;code&gt;POSITIVE&lt;/code&gt; &lt;strong&gt;value&lt;/strong&gt;, a &lt;code&gt;3&lt;/code&gt; returned as the &lt;strong&gt;count&lt;/strong&gt; indicates that three positive ratings were returned.
      */
     private Integer count;
     /**
@@ -63,7 +63,7 @@ public class FeedbackRatingValueDistribution implements AdditionalDataHolder, Pa
         return this.additionalData;
     }
     /**
-     * Gets the count property value. An integer representing the number of occurrences for a specific feedback rating &lt;strong&gt;value&lt;/strong&gt;. For example, for the &lt;code&gt;POSITIVE&lt;/code&gt; &lt;strong&gt;value&lt;/strong&gt;, a &lt;code&gt;3&lt;/code&gt; returned as the &lt;strong&gt;count&lt;/strong&gt; represents three positive ratings were returned.
+     * Gets the count property value. An integer representing the number of occurrences for a specific feedback rating &lt;strong&gt;value&lt;/strong&gt;. For example, for the &lt;code&gt;POSITIVE&lt;/code&gt; &lt;strong&gt;value&lt;/strong&gt;, a &lt;code&gt;3&lt;/code&gt; returned as the &lt;strong&gt;count&lt;/strong&gt; indicates that three positive ratings were returned.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -107,7 +107,7 @@ public class FeedbackRatingValueDistribution implements AdditionalDataHolder, Pa
         this.additionalData = value;
     }
     /**
-     * Sets the count property value. An integer representing the number of occurrences for a specific feedback rating &lt;strong&gt;value&lt;/strong&gt;. For example, for the &lt;code&gt;POSITIVE&lt;/code&gt; &lt;strong&gt;value&lt;/strong&gt;, a &lt;code&gt;3&lt;/code&gt; returned as the &lt;strong&gt;count&lt;/strong&gt; represents three positive ratings were returned.
+     * Sets the count property value. An integer representing the number of occurrences for a specific feedback rating &lt;strong&gt;value&lt;/strong&gt;. For example, for the &lt;code&gt;POSITIVE&lt;/code&gt; &lt;strong&gt;value&lt;/strong&gt;, a &lt;code&gt;3&lt;/code&gt; returned as the &lt;strong&gt;count&lt;/strong&gt; indicates that three positive ratings were returned.
      * @param value Value to set for the count property.
      */
     public void setCount(@jakarta.annotation.Nullable final Integer value) {

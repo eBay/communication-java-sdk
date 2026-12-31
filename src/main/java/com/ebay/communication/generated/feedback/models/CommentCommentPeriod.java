@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type provides fields that descrbes timing associated with the comment.
+ * This type provides fields that describe timing associated with the comment.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class CommentCommentPeriod implements AdditionalDataHolder, Parsable {

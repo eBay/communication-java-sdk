@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * This enumerated value indicates the type of rating (for example, &lt;code&gt;OVERALL_EXPERIENCE&lt;/code&gt;, &lt;code&gt;DSR_ITEM_AS_DESCRIBED&lt;/code&gt;).
+ * This enumerated value indicates the type of rating that is tracked for the seller. All of the metadata returned under each node for the &lt;strong&gt;ratingTemplates&lt;/strong&gt; array will apply to this rating type. For example, the value &lt;code&gt;OVERALL_EXPERIENCE&lt;/code&gt; indicates the rating is for the overall transaction experience.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum FeedbackRatingTypeEnum implements ValuedEnum {

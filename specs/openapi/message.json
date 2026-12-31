@@ -4,7 +4,7 @@
     "title": "M2M Public API Service",
     "description": "The eBay Message API provides resources for managing user conversations on the eBay platform, allowing developers to send, retrieve, and update the status of messages and conversations. Key functionalities include sending messages in new or existing threads (sendMessage), retrieving filtered lists of conversations (getConversations), fetching all messages within a specific conversation (getConversation), and modifying the status (e.g., active, deleted, archived, read, unread) of single or multiple conversations (updateConversation, bulkUpdateConversation).",
     "contact": {
-      "name": "eBay Inc,"
+      "name": "eBay Inc."
     },
     "license": {
       "name": "eBay API License Agreement",
@@ -124,7 +124,7 @@
           {
             "name": "conversation_id",
             "in": "path",
-            "description": "This path parameters specify the unique identifier of the conversation that is to be retrieved.<br><br>Use the <a href=\"/develop/api/sell/message_api#sell-message_api-conversation-getconversations\">getConversations</a> method to retrieve conversation ID values.",
+            "description": "This path parameter specifies the unique identifier of the conversation that is to be retrieved.<br><br>Use the <a href=\"/develop/api/sell/message_api#sell-message_api-conversation-getconversations\">getConversations</a> method to retrieve conversation ID values.",
             "required": true,
             "schema": {
               "type": "string"
@@ -181,7 +181,7 @@
                 "355008": {
                   "domain": "API_MESSAGE",
                   "category": "REQUEST",
-                  "description": "Invalid offset. The offset value must be a positive integer value and synchronized up with the limit value. If the limit value is 20, value offset values would be 0, 20, 40, etc."
+                  "description": "Invalid offset. The offset value must be a positive integer value and synchronized up with the limit value. If the limit value is 20, valid offset values would be 0, 20, 40, etc."
                 },
                 "355009": {
                   "domain": "API_MESSAGE",
@@ -356,12 +356,12 @@
                 "355008": {
                   "domain": "API_MESSAGE",
                   "category": "REQUEST",
-                  "description": "Invalid offset. The offset value must be a positive integer value and synchronized up with the limit value. If the limit value is 20, value offset values would be 0, 20, 40, etc."
+                  "description": "Invalid offset. The offset value must be a positive integer value and synchronized up with the limit value. If the limit value is 20, valid offset values would be 0, 20, 40, etc."
                 },
                 "355009": {
                   "domain": "API_MESSAGE",
                   "category": "REQUEST",
-                  "description": "Invalid limit. The limit value must be a positive integer value that does not exceed {maximumAllowedLimitNumber}"
+                  "description": "Invalid limit. The limit value must be a positive integer value that does not exceed {maximumAllowedLimitNumber}."
                 },
                 "355016": {
                   "domain": "API_MESSAGE",
@@ -805,7 +805,7 @@
           },
           "parameters": {
             "type": "array",
-            "description": "An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.",
+            "description": "An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.",
             "items": {
               "$ref": "#/components/schemas/ErrorParameter"
             }
@@ -946,7 +946,7 @@
         "properties": {
           "createdDate": {
             "type": "string",
-            "description": "The date,  in ISO 8601 format, the message was received."
+            "description": "The date, in ISO 8601 format, on which the message was received."
           },
           "messageBody": {
             "type": "string",

@@ -4,7 +4,7 @@
     "title": "Notification API",
     "description": "The eBay Notification API provides a comprehensive set of resources for developers to manage the entire lifecycle of asynchronous notifications from eBay. Users can browse available notification topics, configure and manage destination endpoints for receiving notifications, create and manage subscriptions to specific topics with optional filtering, and validate the integrity of received message payloads using public keys. The API supports both application-based and user-based subscriptions, utilizing OAuth 2.0 grant flows, and is essential for applications requiring timely updates on events such as order confirmations, listing revisions, feedback received, and user account changes.",
     "contact": {
-      "name": "eBay Inc,"
+      "name": "eBay Inc."
     },
     "license": {
       "name": "eBay API License Agreement",
@@ -258,7 +258,7 @@
       },
       "post": {
         "tags": ["destination"],
-        "description": "This method allows applications to create a destination. A destination is an endpoint that receives HTTP push notifications.<br><br>A single destination for all topics is valid, as is individual destinations for each topic.<br><br>To update a destination, use the <a href=\"/develop/api/sell/notification_api#sell-notification_api-destination-updatedestination\">updateDestination</a> call.<br><br>The destination created will need to be referenced while creating or updating a subscription to a topic.<br><br><span class=\"tablenote\"><b>Note:</b> The destination should be created and ready to respond with the expected <b>challengeResponse</b> for the endpoint to be registered successfully. See the <a href=\"/develop/guides/sell/sell-communications-guide#retrievingeBaynotifications\">Communications Guide</a> for more information.",
+        "description": "This method allows applications to create a destination. A destination is an endpoint that receives HTTP push notifications.<br><br>A single destination for all topics is valid, as are individual destinations for each topic.<br><br>To update a destination, use the <a href=\"/develop/api/sell/notification_api#sell-notification_api-destination-updatedestination\">updateDestination</a> call.<br><br>The destination created will need to be referenced while creating or updating a subscription to a topic.<br><br><span class=\"tablenote\"><b>Note:</b> The destination should be created and ready to respond with the expected <b>challengeResponse</b> for the endpoint to be registered successfully. See the <a href=\"/develop/guides/sell/sell-communications-guide#retrievingeBaynotifications\">Communications Guide</a> for more information.",
         "operationId": "createDestination",
         "parameters": [
           {
@@ -290,7 +290,7 @@
               "Location": {
                 "schema": {
                   "type": "string",
-                  "description": "The  destination resource created."
+                  "description": "The destination resource created."
                 }
               }
             },
@@ -728,7 +728,7 @@
     "/public_key/{public_key_id}": {
       "get": {
         "tags": ["public_key"],
-        "description": "This method allows users to retrieve a public key using a specified key ID. The public key that is returned in the response payload is used to process and validate eBay notifications.<br><br>The public key ID, which is a required request parameter for this method, is retrieved from the Base64-encoded <b>X-EBAY-SIGNATURE</b> header that is included in the eBay notification.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> The retrieved public key value should be cached for a temporary — but reasonable — amount of time (e.g., one-hour is recommended.) This key should not be requested for every notification since doing so can result in exceeding <a href=\"/develop/apis/api-call-limits\" target=\"_blank\">API call limits</a> if a large number of notification requests is received.</p></div><br><span class=\"tablenote\"><b>Note:</b> For more details about how to process eBay push notifications and validate notification message payloads, see the <a href=\"/develop/guides-v2/sell-communications-guide#overview\" target=\"_blank\">Communications Guide</a>.</span>",
+        "description": "This method allows users to retrieve a public key using a specified key ID. The public key that is returned in the response payload is used to process and validate eBay notifications.<br><br>The public key ID, which is a required request parameter for this method, is retrieved from the Base64-encoded <b>X-EBAY-SIGNATURE</b> header that is included in the eBay notification.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> The retrieved public key value should be cached for a temporary — but reasonable — amount of time (e.g., one hour is recommended). This key should not be requested for every notification since doing so can result in exceeding <a href=\"/develop/apis/api-call-limits\" target=\"_blank\">API call limits</a> if a large number of notification requests is received.</p></div><br><span class=\"tablenote\"><b>Note:</b> For more details about how to process eBay push notifications and validate notification message payloads, see the <a href=\"/develop/guides-v2/sell-communications-guide#overview\" target=\"_blank\">Communications Guide</a>.</span>",
         "operationId": "getPublicKey",
         "parameters": [
           {
@@ -932,7 +932,7 @@
               "Location": {
                 "schema": {
                   "type": "string",
-                  "description": "The  subscription resource created."
+                  "description": "The subscription resource created."
                 }
               }
             },
@@ -1302,7 +1302,7 @@
       },
       "put": {
         "tags": ["subscription"],
-        "description": "This method allows applications to update a subscription. Subscriptions allow applications to express interest in notifications and keep receiving the information relevant to their business.<br><br><span class=\"tablenote\"><b>Note:</b> This call returns an error if an application is not authorized to subscribe to a topic.</span><br><br>You can pause and restart a subscription. See the <a href=\"/develop/api/sell/notification_api#sell-notification_api-subscription-disablesubscription\">disableSubscription</a> and <a href=\"/develop/api/sell/notification_api#sell-notification_api-subscription-enablesubscription\">enableSubscription</a>methods.",
+        "description": "This method allows applications to update a subscription. Subscriptions allow applications to express interest in notifications and keep receiving the information relevant to their business.<br><br><span class=\"tablenote\"><b>Note:</b> This call returns an error if an application is not authorized to subscribe to a topic.</span><br><br>You can pause and restart a subscription. See the <a href=\"/develop/api/sell/notification_api#sell-notification_api-subscription-disablesubscription\">disableSubscription</a> and <a href=\"/develop/api/sell/notification_api#sell-notification_api-subscription-enablesubscription\">enableSubscription</a> methods.",
         "operationId": "updateSubscription",
         "parameters": [
           {
@@ -1557,7 +1557,7 @@
           {
             "name": "filter_id",
             "in": "path",
-            "description": "The unique identifier of the subscription filter.  Filter ID values, if configured for a subscription, will be shown in the <b>subscriptions.filterId</b> field in <b>getSubscription</b> and <b>getSubscription</b> responses. The filter ID value is also returned in the Location response header when a filter is created with <b>createSubscriptionFilter</b>.",
+            "description": "The unique identifier of the subscription filter.  Filter ID values, if configured for a subscription, will be shown in the <b>subscriptions.filterId</b> field in <b>getSubscription</b> and <b>getSubscriptions</b> responses. The filter ID value is also returned in the Location response header when a filter is created with <b>createSubscriptionFilter</b>.",
             "required": true,
             "schema": {
               "type": "string"
@@ -1678,13 +1678,13 @@
       },
       "delete": {
         "tags": ["subscription"],
-        "description": "This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.<br><br><span class=\"tablenote\"><b>Note:</b> Subscription filters in <code>PENDING</code> status can not be disabled. However, a new filter can be created instead with the <a href=\"/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter\">createSubscriptionFilter</a>  method and this new filter will override the <code>PENDING</code> filter.</span>",
+        "description": "This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.<br><br><span class=\"tablenote\"><b>Note:</b> Subscription filters in <code>PENDING</code> status cannot be disabled. However, a new filter can be created instead with the <a href=\"/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter\">createSubscriptionFilter</a>  method and this new filter will override the <code>PENDING</code> filter.</span>",
         "operationId": "deleteSubscriptionFilter",
         "parameters": [
           {
             "name": "filter_id",
             "in": "path",
-            "description": "The unique identifier of the subscription filter to delete.  Filter ID values, if configured for a subscription, will be shown in the <b>subscriptions.filterId</b> field in <b>getSubscription</b> and <b>getSubscription</b> responses. The filter ID value is also returned in the Location response header when a filter is created with <a href=\"/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter\">createSubscriptionFilter</a>.",
+            "description": "The unique identifier of the subscription filter to delete.  Filter ID values, if configured for a subscription, will be shown in the <b>subscriptions.filterId</b> field in <b>getSubscription</b> and <b>getSubscriptions</b> responses. The filter ID value is also returned in the Location response header when a filter is created with <a href=\"/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter\">createSubscriptionFilter</a>.",
             "required": true,
             "schema": {
               "type": "string"
@@ -2270,8 +2270,8 @@
         "description": "The type that defines the fields for the <b>alertEmail</b> field."
       },
       "ContextEnum": {
-        "type": "object",
-        "description": "An enumerated type that represents the business context of a notification. | **BUY**: This value represents notifications related to buyer-side use cases (buying flows and behavior). - **SELL**: This value represents notifications related to seller-side use cases (listing, selling, and order handling). - **COMMERCE**: This value represents notifications that apply to broader commerce flows spanning buy/sell (e.g., account or marketplace–level events). - **DEVELOPER**: This value represents notifications aimed at developer-level concerns or tooling.",
+        "type": "string",
+        "description": "An enumerated type that represents the business context of a notification. | **BUY**: This value represents notifications related to buyer-side use cases (buying flows and behavior). - **SELL**: This value represents notifications related to seller-side use cases (listing, selling, and order handling). - **COMMERCE**: This value represents notifications that apply to broader commerce flows spanning buy/sell (e.g., account or marketplace-level events). - **DEVELOPER**: This value represents notifications aimed at developer-level concerns or tooling.",
         "enum": ["BUY", "SELL", "COMMERCE", "DEVELOPER"]
       },
       "CreateSubscriptionFilterRequest": {
@@ -2399,7 +2399,7 @@
         "description": "A type that contains information about the destination search response."
       },
       "DestinationStatusEnum": {
-        "type": "object",
+        "type": "string",
         "description": "An enumerated type that describes the current status of a notification destination endpoint. | - **ENABLED**: This enumeration value indicates the destination is active and can receive notifications. - **DISABLED**: This enumeration value indicates the destination exists but is turned off and will not receive notifications. - **MARKED_DOWN**: This enumeration value indicates the destination has been automatically marked down by eBay systems (e.g., due to failures) and this value cannot be set via create/update calls.",
         "enum": ["ENABLED", "DISABLED", "MARKED_DOWN"]
       },
@@ -2421,7 +2421,7 @@
           },
           "inputRefIds": {
             "type": "array",
-            "description": "An array of request elements most closely associated to the error.",
+            "description": "An array of request elements most closely associated with the error.",
             "items": {
               "type": "string"
             }
@@ -2436,14 +2436,14 @@
           },
           "outputRefIds": {
             "type": "array",
-            "description": "An array of request elements most closely associated to the error.",
+            "description": "An array of request elements most closely associated with the error.",
             "items": {
               "type": "string"
             }
           },
           "parameters": {
             "type": "array",
-            "description": "An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.",
+            "description": "An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.",
             "items": {
               "$ref": "#/components/schemas/ErrorParameter"
             }
@@ -2470,7 +2470,7 @@
         }
       },
       "FormatTypeEnum": {
-        "type": "object",
+        "type": "string",
         "description": "An enumerated type that describes the format of the subscription's payload. | - **JSON**: Presently, only <code>JSON</code> is supported.",
         "enum": ["JSON"]
       },
@@ -2501,7 +2501,7 @@
         "description": "A type that describes the details about a topic's payload."
       },
       "ProtocolEnum": {
-        "type": "object",
+        "type": "string",
         "description": "An enumerated type that defines the allowed transport protocol for payload delivery. | - **HTTPS**: Presently, <code>HTTPS</code> is the only supported format.",
         "enum": ["HTTPS"]
       },
@@ -2525,12 +2525,12 @@
         "description": "A type that defines the public key for a unique key ID."
       },
       "ScopeEnum": {
-        "type": "object",
+        "type": "string",
         "description": "An enumerated type that indicates whether a notification topic is scoped to an application or to an individual user. | - **APPLICATION**: This enumeration value indicates the topic is subscribed to and managed at the application level. - **USER**: This enumeration value indicates the topic is subscribed to and managed per user account.",
         "enum": ["APPLICATION", "USER"]
       },
       "StatusEnum": {
-        "type": "object",
+        "type": "string",
         "description": "An enumerated type that represents the status of the notification topic. | - **ENABLED**: This enumeration value indicates the topic is active and can be subscribed to and used. - **DISABLED**: This enumeration value indicates the topic is turned off and not available for active use. - **DEPRECATED**: This enumeration value indicates the topic is deprecated and will be removed or replaced.",
         "enum": ["ENABLED", "DISABLED", "DEPRECATED"]
       },
@@ -2598,7 +2598,7 @@
         }
       },
       "SubscriptionFilterStatus": {
-        "type": "object",
+        "type": "string",
         "description": "An enumerated type that indicates the current status of the subscription filter. | - **DISABLED**: The subscription filter exists but is currently turned off; it does not affect which notifications are sent. - **ENABLED**: The subscription filter is active and is being applied to determine which notifications are delivered. - **PENDING**: The subscription filter has been created but is not yet active (e.g., awaiting processing/activation).",
         "enum": ["DISABLED", "ENABLED", "PENDING"]
       },
@@ -2653,7 +2653,7 @@
         "description": "A type that describes the details of the subscription search response."
       },
       "SubscriptionStatusEnum": {
-        "type": "object",
+        "type": "string",
         "description": "An enumerated type that describes whether a subscription is active. | - **ENABLED**: The subscription is active and eBay will send notifications for that subscription. - **DISABLED**: The subscription is turned off and no notifications will be sent for that subscription.",
         "enum": ["ENABLED", "DISABLED"]
       },

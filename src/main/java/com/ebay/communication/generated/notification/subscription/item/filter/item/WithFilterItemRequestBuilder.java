@@ -50,7 +50,7 @@ public class WithFilterItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/subscription/{subscription_id}/filter/{filter_id}", rawUrl);
     }
     /**
-     * This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; Subscription filters in &lt;code&gt;PENDING&lt;/code&gt; status can not be disabled. However, a new filter can be created instead with the &lt;a href=&quot;/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter&quot;&gt;createSubscriptionFilter&lt;/a&gt;  method and this new filter will override the &lt;code&gt;PENDING&lt;/code&gt; filter.&lt;/span&gt;
+     * This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; Subscription filters in &lt;code&gt;PENDING&lt;/code&gt; status cannot be disabled. However, a new filter can be created instead with the &lt;a href=&quot;/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter&quot;&gt;createSubscriptionFilter&lt;/a&gt;  method and this new filter will override the &lt;code&gt;PENDING&lt;/code&gt; filter.&lt;/span&gt;
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 403 status code
      * @throws Error When receiving a 404 status code
@@ -60,7 +60,7 @@ public class WithFilterItemRequestBuilder extends BaseRequestBuilder {
         delete(null);
     }
     /**
-     * This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; Subscription filters in &lt;code&gt;PENDING&lt;/code&gt; status can not be disabled. However, a new filter can be created instead with the &lt;a href=&quot;/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter&quot;&gt;createSubscriptionFilter&lt;/a&gt;  method and this new filter will override the &lt;code&gt;PENDING&lt;/code&gt; filter.&lt;/span&gt;
+     * This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; Subscription filters in &lt;code&gt;PENDING&lt;/code&gt; status cannot be disabled. However, a new filter can be created instead with the &lt;a href=&quot;/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter&quot;&gt;createSubscriptionFilter&lt;/a&gt;  method and this new filter will override the &lt;code&gt;PENDING&lt;/code&gt; filter.&lt;/span&gt;
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 403 status code
@@ -108,7 +108,7 @@ public class WithFilterItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, SubscriptionFilter::createFromDiscriminatorValue);
     }
     /**
-     * This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; Subscription filters in &lt;code&gt;PENDING&lt;/code&gt; status can not be disabled. However, a new filter can be created instead with the &lt;a href=&quot;/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter&quot;&gt;createSubscriptionFilter&lt;/a&gt;  method and this new filter will override the &lt;code&gt;PENDING&lt;/code&gt; filter.&lt;/span&gt;
+     * This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; Subscription filters in &lt;code&gt;PENDING&lt;/code&gt; status cannot be disabled. However, a new filter can be created instead with the &lt;a href=&quot;/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter&quot;&gt;createSubscriptionFilter&lt;/a&gt;  method and this new filter will override the &lt;code&gt;PENDING&lt;/code&gt; filter.&lt;/span&gt;
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -116,7 +116,7 @@ public class WithFilterItemRequestBuilder extends BaseRequestBuilder {
         return toDeleteRequestInformation(null);
     }
     /**
-     * This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; Subscription filters in &lt;code&gt;PENDING&lt;/code&gt; status can not be disabled. However, a new filter can be created instead with the &lt;a href=&quot;/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter&quot;&gt;createSubscriptionFilter&lt;/a&gt;  method and this new filter will override the &lt;code&gt;PENDING&lt;/code&gt; filter.&lt;/span&gt;
+     * This method allows applications to disable the active filter on a subscription, so that a new subscription filter may be added.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; Subscription filters in &lt;code&gt;PENDING&lt;/code&gt; status cannot be disabled. However, a new filter can be created instead with the &lt;a href=&quot;/develop/api/sell/notification_api#sell-notification_api-subscription-createsubscriptionfilter&quot;&gt;createSubscriptionFilter&lt;/a&gt;  method and this new filter will override the &lt;code&gt;PENDING&lt;/code&gt; filter.&lt;/span&gt;
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
